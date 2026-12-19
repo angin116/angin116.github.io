@@ -1,0 +1,48 @@
+
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: posts
+    label: 文章管理
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    fields:
+      - name: title
+        label: 文章标题
+        type: string
+        required: true
+
+      - name: layout
+        label: 页面模板
+        type: string
+        default: post
+
+      - name: date
+        label: 发布日期
+        type: date
+
+      - name: categories
+        label: 文章分类
+        type: string
+        list: true
+
+      - name: tags
+        label: 文章标签
+        type: string
+        list: true
+
+      - name: published
+        label: 是否发布
+        type: boolean
+        default: true
+
+      - name: body
+        label: 文章正文
+        type: rich-text
+        options:
+          preserve:
+            - { start: '{{', end: '}}' }
+            - { start: '{%', end: '%}' }
