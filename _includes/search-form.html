@@ -1,0 +1,5 @@
+<form method="get" class="search-form" action="{{ '/search/' | relative_url }}" role="search">
+  <label class="screen-reader-text" for="{{ include.input_id }}">搜索文章</label>
+  <input type="search" name="q" id="{{ include.input_id }}" placeholder="搜索…" required>
+  <input type="submit" value="搜索">
+</form>

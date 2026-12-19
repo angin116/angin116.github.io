@@ -1,0 +1,27 @@
+<aside id="secondary" class="widget-area" aria-label="侧边栏">
+  <section class="widget widget_search">{% include search-form.html input_id="sidebar-search" %}</section>
+  <section class="widget widget_recent_entries">
+    <h3 class="widget-title">近期文章</h3>
+    <ul>{% for post in site.posts limit:site.recent_posts %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+    {% endfor %}</ul>
+  </section>
+  <section class="widget widget_archive">
+    <h3 class="widget-title">文章归档</h3>
+    {% assign months = site.posts | group_by_exp: 'post', 'post.date | date: "%Y-%m"' %}
+    <ul>{% for month in months %}
+      <li><a href="{{ '/archives/' | relative_url }}#month-{{ month.name }}">{{ month.items.first.date | date: '%Y年%m月' }}</a> ({{ month.size }})</li>
+    {% endfor %}</ul>
+  </section>
+  <section class="widget widget_categories">
+    <h3 class="widget-title">分类目录</h3>
+    {% assign categories = site.categories | sort %}
+    <ul>{% for category in categories %}
+      <li><a href="{{ '/categories/' | relative_url }}#category-{{ category[0] | uri_escape }}">{{ category[0] | escape }}</a> ({{ category[1].size }})</li>
+    {% endfor %}</ul>
+  </section>
+  <section class="widget widget_meta">
+    <h3 class="widget-title">功能</h3>
+    <ul><li><a href="{{ '/feed.xml' | relative_url }}">文章 RSS</a></li></ul>
+  </section>
+</aside>

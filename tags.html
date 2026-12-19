@@ -1,0 +1,12 @@
+---
+layout: page
+title: 文章标签
+permalink: /tags/
+---
+{% assign tags = site.tags | sort %}
+{% for tag in tags %}
+  <section id="tag-{{ tag[0] | escape }}" class="archive-section">
+    <h2>{{ tag[0] | escape }}（{{ tag[1].size }}）</h2>
+    {% assign tag_posts = tag[1] %}{% include archive-list.html posts=tag_posts %}
+  </section>
+{% else %}<p>暂无标签。</p>{% endfor %}

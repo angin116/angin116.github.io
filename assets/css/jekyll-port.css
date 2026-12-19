@@ -1,0 +1,26 @@
+/* Jekyll adaptation, layered on the unmodified Twenty Twelve stylesheet. GPL-2.0-or-later. */
+body.custom-font-enabled { font-family: "Open Sans", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; }
+#site-navigation .menu-toggle[hidden] { display: none; }
+.widget-area .widget_search .search-form { display: flex; gap: 6px; align-items: center; }
+.search-form input[type="search"] { min-width: 0; box-sizing: border-box; max-width: 100%; }
+.widget-area .widget_search input[type="search"] { flex: 1; width: 0; }
+.search-form input[type="submit"] { flex: none; }
+#content .search-form { margin-bottom: 24px; }
+.entry-content pre { overflow-x: auto; white-space: pre; }
+.entry-content table { overflow-wrap: anywhere; }
+.entry-content figure { margin-bottom: 24px; }
+.entry-content .archive-list time, .search-results time { font-size: 13px; color: #757575; margin-right: .5em; white-space: nowrap; }
+.archive-section { scroll-margin-top: 1rem; }
+.archive-section h2 { font-weight: normal; }
+.search-results li { margin-bottom: 24px; }
+.search-results p { margin: 4px 0; }
+.pagination { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 48px; font-size: 13px; }
+.pagination a { overflow-wrap: anywhere; }
+.post-navigation a { max-width: 46%; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #21759b; outline-offset: 3px; }
+@media screen and (min-width: 600px) { #site-navigation .menu-toggle { display: none; } }
+@media screen and (max-width: 599px) {
+  #site-navigation .nav-menu.toggled-on { display: block; }
+  #site-navigation .nav-menu li { margin-top: 12px; }
+  .site-content article { margin-bottom: 48px; }
+}

@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article class="post type-post hentry">
+  <header class="entry-header">
+    {% if page.image %}<img class="wp-post-image" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}">{% endif %}
+    <h1 class="entry-title">{{ page.title | escape }}</h1>
+  </header>
+  <div class="entry-content">{{ content }}</div>
+  {% include post-meta.html post=page %}
+</article>
+<nav class="pagination post-navigation" aria-label="相关文章">
+  {% if page.previous %}<a rel="prev" href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | escape }}</a>{% endif %}
+  {% if page.next %}<a rel="next" href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} →</a>{% endif %}
+</nav>

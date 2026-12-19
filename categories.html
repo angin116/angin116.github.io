@@ -1,0 +1,12 @@
+---
+layout: page
+title: 分类目录
+permalink: /categories/
+---
+{% assign categories = site.categories | sort %}
+{% for category in categories %}
+  <section id="category-{{ category[0] | escape }}" class="archive-section">
+    <h2>{{ category[0] | escape }}（{{ category[1].size }}）</h2>
+    {% assign category_posts = category[1] %}{% include archive-list.html posts=category_posts %}
+  </section>
+{% else %}<p>暂无分类。</p>{% endfor %}

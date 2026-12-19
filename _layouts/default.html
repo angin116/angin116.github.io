@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'zh-CN' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.title != site.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/fonts/font-open-sans.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/twentytwelve.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/jekyll-port.css' | relative_url }}">
+  {% feed_meta %}
+  <script defer src="{{ '/assets/js/navigation.js' | relative_url }}"></script>
+</head>
+<body class="custom-font-enabled{% if page.sidebar == false or site.sidebar == false %} full-width{% endif %}{% if page.layout == 'post' %} single single-author{% endif %}{% if page.layout == 'page' %} page{% endif %}">
+<div id="page" class="hfeed site">
+  <a class="screen-reader-text skip-link" href="#content">跳转到正文</a>
+  {% include header.html %}
+  <div id="main" class="wrapper">
+    <div id="primary" class="site-content">
+      <main id="content">{{ content }}</main>
+    </div>
+    {% unless page.sidebar == false or site.sidebar == false %}{% include sidebar.html %}{% endunless %}
+  </div>
+  {% include footer.html %}
+</div>
+</body>
+</html>

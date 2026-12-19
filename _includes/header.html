@@ -1,0 +1,20 @@
+<header id="masthead" class="site-header">
+  <hgroup>
+    <h1 class="site-title"><a href="{{ '/' | relative_url }}" rel="home">{{ site.title | escape }}</a></h1>
+    {% if site.description != empty %}<h2 class="site-description">{{ site.description | escape }}</h2>{% endif %}
+  </hgroup>
+  <nav id="site-navigation" class="main-navigation" aria-label="主导航">
+    <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="true" hidden>菜单</button>
+    <ul class="nav-menu toggled-on" id="nav-menu">
+      {% for item in site.data.navigation %}
+        {% assign active = false %}
+        {% if page.url == item.url %}{% assign active = true %}{% endif %}
+        {% if item.url == '/' and paginator %}{% assign active = true %}{% endif %}
+        <li{% if active %} class="current-menu-item"{% endif %}><a href="{{ item.url | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ item.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% if site.header_image and site.header_image != empty %}
+  <a href="{{ '/' | relative_url }}"><img class="header-image" src="{{ site.header_image | relative_url }}" alt="{{ site.header_image_alt | escape }}"></a>
+  {% endif %}
+</header>

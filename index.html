@@ -1,0 +1,17 @@
+---
+layout: default
+title: 首页
+---
+{% assign posts = paginator.posts | default: site.posts %}
+{% for post in posts %}
+  {% include post-card.html post=post %}
+{% else %}
+  <article class="hentry"><header class="entry-header"><h2 class="entry-title">暂无文章</h2></header><div class="entry-content"><p>添加 Markdown 文件到 _posts 目录即可发布文章。</p></div></article>
+{% endfor %}
+{% if paginator.total_pages > 1 %}
+<nav class="pagination" aria-label="文章分页">
+  {% if paginator.previous_page %}<a rel="prev" href="{{ paginator.previous_page_path | relative_url }}">← 上一页</a>{% endif %}
+  <span>第 {{ paginator.page }} / {{ paginator.total_pages }} 页</span>
+  {% if paginator.next_page %}<a rel="next" href="{{ paginator.next_page_path | relative_url }}">下一页 →</a>{% endif %}
+</nav>
+{% endif %}

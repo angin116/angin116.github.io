@@ -1,0 +1,12 @@
+---
+layout: page
+title: 文章归档
+permalink: /archives/
+---
+{% assign months = site.posts | group_by_exp: 'post', 'post.date | date: "%Y-%m"' %}
+{% for month in months %}
+  <section id="month-{{ month.name }}" class="archive-section">
+    <h2>{{ month.items.first.date | date: '%Y年%m月' }}（{{ month.size }}）</h2>
+    {% include archive-list.html posts=month.items %}
+  </section>
+{% else %}<p>暂无文章。</p>{% endfor %}

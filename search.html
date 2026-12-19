@@ -1,0 +1,12 @@
+---
+layout: page
+title: 搜索文章
+permalink: /search/
+---
+{% include search-form.html input_id="main-search" %}
+<div id="search-panel" data-index="{{ '/search.json' | relative_url }}">
+  <p id="search-status" role="status">请输入关键词进行搜索。</p>
+  <ul id="search-results" class="search-results"></ul>
+</div>
+<noscript><p>站内搜索需要启用 JavaScript。</p></noscript>
+<script defer src="{{ '/assets/js/search.js' | relative_url }}"></script>

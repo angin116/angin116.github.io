@@ -1,3 +1,39 @@
-theme: jekyll-theme-cayman
-title: 我的个人网站
-description: 嵌入式软件开发与技术分享
+# 站点信息：修改这里即可
+title: 我的技术博客
+description: 记录技术、学习与生活
+lang: zh-CN
+timezone: Asia/Shanghai
+author: 博主
+url: ""
+baseurl: "" # 用户主页或自定义域名留空；项目站可填 /仓库名
+# 可选横幅：例如 /assets/images/header.jpg
+header_image: ""
+header_image_alt: ""
+# 默认首页显示全文；改为 false 显示摘要
+home_show_full_posts: true
+sidebar: true
+recent_posts: 5
+paginate: 5
+paginate_path: "/page/:num/"
+permalink: /:year/:month/:day/:title/
+excerpt_separator: "<!--more-->"
+markdown: kramdown
+highlighter: rouge
+plugins:
+  - jekyll-paginate
+  - jekyll-feed
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      comments: false
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - NOTICE.md
+  - LICENSE
+  - UPSTREAM-README.txt
+  - preview
