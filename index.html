@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 首页
+title: 微乐
 ---
 {% assign posts = paginator.posts | default: site.posts %}
 {% for post in posts %}
@@ -9,9 +9,43 @@ title: 首页
   <article class="hentry"><header class="entry-header"><h2 class="entry-title">暂无文章</h2></header><div class="entry-content"><p>添加 Markdown 文件到 _posts 目录即可发布文章。</p></div></article>
 {% endfor %}
 {% if paginator.total_pages > 1 %}
-<nav class="pagination" aria-label="文章分页">
-  {% if paginator.previous_page %}<a rel="prev" href="{{ paginator.previous_page_path | relative_url }}">← 上一页</a>{% endif %}
-  <span>第 {{ paginator.page }} / {{ paginator.total_pages }} 页</span>
-  {% if paginator.next_page %}<a rel="next" href="{{ paginator.next_page_path | relative_url }}">下一页 →</a>{% endif %}
+{% assign total_pages = paginator.total_pages %}
+{% assign current_page = paginator.page %}
+{% assign start_page = current_page | minus: 3 %}
+{% assign end_page = current_page | plus: 3 %}
+<nav class="page_navi" aria-label="文章分页">
+  {% if paginator.previous_page %}
+    <a class="prev page-numbers" rel="prev" href="{{ paginator.previous_page_path | relative_url }}">上一页</a>
+  {% endif %}
+  {% assign gap_shown = false %}
+  {% for page_number in (1..total_pages) %}
+    {% assign show_page = false %}
+    {% if page_number == 1 or page_number == total_pages %}
+      {% assign show_page = true %}
+    {% elsif page_number >= start_page and page_number <= end_page %}
+      {% assign show_page = true %}
+    {% endif %}
+    {% if show_page %}
+      {% assign gap_shown = false %}
+      {% if page_number == current_page %}
+        <span class="page-numbers current" aria-current="page">{{ page_number }}</span>
+      {% else %}
+        {% if page_number == 1 %}
+          {% assign page_path = '/' %}
+        {% else %}
+          {% assign page_path = site.paginate_path | replace: ':num', page_number %}
+        {% endif %}
+        <a class="page-numbers" href="{{ page_path | relative_url }}" aria-label="第 {{ page_number }} 页">{{ page_number }}</a>
+      {% endif %}
+    {% else %}
+      {% unless gap_shown %}
+        <span class="page-numbers dots" aria-hidden="true">…</span>
+        {% assign gap_shown = true %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+  {% if paginator.next_page %}
+    <a class="next page-numbers" rel="next" href="{{ paginator.next_page_path | relative_url }}">下一页</a>
+  {% endif %}
 </nav>
 {% endif %}

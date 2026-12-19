@@ -24,3 +24,43 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   #site-navigation .nav-menu li { margin-top: 12px; }
   .site-content article { margin-bottom: 48px; }
 }
+
+
+/* Pagination adapted from the original site's Twenty Twelve .page_navi CSS.
+   The original wp_pagenavi uses end_size=1 and mid_size=3. */
+.page_navi {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding-top: 1em;
+  margin-bottom: 48px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.page_navi .page-numbers {
+  display: inline-block;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.page_navi a.page-numbers {
+  text-decoration: none;
+  color: #888;
+  border: 1px solid #ccf;
+}
+.page_navi a.page-numbers:hover,
+.page_navi a.page-numbers:focus-visible,
+.page_navi .page-numbers.current {
+  border: 1px solid #356aa0;
+  color: #356aa0;
+  font-weight: bolder;
+}
+.page_navi .page-numbers.dots { color: #888; padding: 3px 2px; }
+@media screen and (max-width: 599px) {
+  .page_navi { gap: 4px; padding-top: 0.5em; margin-bottom: 32px; }
+  .page_navi .page-numbers { padding: 4px 7px; }
+}
